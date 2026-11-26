@@ -1,0 +1,189 @@
+/* ===== CSS Variables: change the colours in one place ===== */
+:root {
+  --green: #0F5D3F;      /* highway sign green */
+  --yellow: #FFC72C;     /* number-plate yellow */
+  --asphalt: #23272B;    /* road dark grey */
+  --paper: #EEF1F4;
+  --white: #ffffff;
+  --red: #B3261E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+  background: var(--paper);
+  color: var(--asphalt);
+  line-height: 1.5;
+}
+
+/* ===== Header (Flexbox) ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 24px;
+  background: var(--asphalt);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 18px; }
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s;
+}
+nav a:hover, nav a:focus { border-color: var(--yellow); }
+
+/* ===== Sections ===== */
+section {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid #cdd3d9;
+  border-radius: 6px;
+}
+h2 { margin-bottom: 12px; color: var(--green); }
+h3 { margin: 20px 0 8px; }
+
+/* ===== Hero: looks like a highway sign ===== */
+.hero {
+  background: var(--green);
+  color: var(--white);
+  border: 6px solid var(--white);
+  outline: 3px solid var(--green);
+  text-align: center;
+  overflow: hidden;
+}
+.hero h2 { color: var(--white); font-size: 2rem; }
+.hero ol { display: inline-block; text-align: left; margin: 12px 0 16px 20px; }
+
+/* The one animation: a car driving along the road */
+.road {
+  margin-top: 18px;
+  border-bottom: 4px dashed var(--yellow);
+  height: 44px;
+  position: relative;
+}
+.driver {
+  position: absolute;
+  bottom: 0;
+  font-size: 34px;
+  animation: drive 8s linear infinite;
+}
+@keyframes drive {
+  from { left: -50px; }
+  to   { left: 100%; }
+}
+
+/* ===== Vehicle cards (CSS Grid) ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.card {
+  border: 2px solid var(--asphalt);
+  border-radius: 6px;
+  padding: 14px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-4px); }
+.card.off { opacity: 0.55; }
+.icon { font-size: 46px; }
+
+/* Price looks like a number plate */
+.price {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 2px 12px;
+  background: var(--yellow);
+  border: 2px solid var(--asphalt);
+  border-radius: 4px;
+  font-weight: bold;
+}
+.price::after { content: " / day"; font-weight: normal; font-size: 0.8em; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  background: var(--yellow);
+  color: var(--asphalt);
+  border: 2px solid var(--asphalt);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn:hover { background: #ffd966; }
+.btn:disabled { background: #c4c9ce; cursor: not-allowed; }
+.btn.small { padding: 3px 10px; font-size: 0.85rem; }
+
+/* ===== Forms ===== */
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+label { display: flex; flex-direction: column; gap: 4px; font-weight: bold; }
+input, select {
+  padding: 8px;
+  border: 2px solid #8a939b;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+input[type="date"] { background: #fffbe6; }  /* attribute selector */
+input:focus, select:focus, .btn:focus, nav a:focus { outline: 3px solid var(--green); outline-offset: 2px; }
+input:valid:not(:placeholder-shown) { border-color: var(--green); }
+.full { grid-column: 1 / -1; }
+#estimate { font-weight: bold; }
+#message { margin-top: 12px; font-weight: bold; }
+.ok { color: var(--green); }
+.bad { color: var(--red); }
+
+/* ===== Tables ===== */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+caption { text-align: left; font-size: 0.9rem; color: #5b646c; padding-bottom: 4px; }
+th, td { padding: 8px; border: 1px solid #cdd3d9; text-align: left; }
+th { background: var(--asphalt); color: var(--white); }
+tr:nth-child(even) { background: #f6f8fa; }
+
+/* ===== Dashboard numbers ===== */
+.stats { display: flex; flex-wrap: wrap; gap: 14px; }
+.stats div {
+  flex: 1;
+  min-width: 130px;
+  padding: 12px;
+  border-left: 6px solid var(--yellow);
+  background: var(--paper);
+}
+.stats strong { display: block; font-size: 1.7rem; }
+
+iframe { width: 100%; height: 300px; border: 0; margin-top: 10px; }
+a[href^="mailto"] { color: var(--green); font-weight: bold; }  /* attribute selector */
+
+footer { text-align: center; padding: 18px; background: var(--asphalt); color: var(--white); }
+
+/* ===== Responsive design ===== */
+@media (max-width: 600px) {
+  header { justify-content: center; }
+  section { margin: 12px; padding: 14px; }
+  .hero h2 { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .driver { animation: none; left: 20px; }
+}
