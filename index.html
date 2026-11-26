@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DriveEasy - rent cars, bikes and scooters online. Compare prices, check availability and book in minutes.">
+  <title>DriveEasy | Vehicle Rental Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header with logo (SVG) and navigation ===== -->
+  <header>
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 40 40" role="img" aria-label="DriveEasy logo">
+        <rect x="3" y="17" width="34" height="12" rx="4" fill="#FFC72C"/>
+        <rect x="10" y="8" width="20" height="11" rx="4" fill="#ffffff"/>
+        <circle cx="12" cy="30" r="4" fill="#23272B" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="28" cy="30" r="4" fill="#23272B" stroke="#ffffff" stroke-width="2"/>
+      </svg>
+      <h1>DriveEasy</h1>
+    </div>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="#vehicles">Vehicles</a></li>
+        <li><a href="#booking">Book</a></li>
+        <li><a href="#history">My Bookings</a></li>
+        <li><a href="#admin">Admin</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Home / hero ===== -->
+    <section class="hero" id="home">
+      <h2>Rent a car, bike or scooter by the day</h2>
+      <p>Pick a vehicle, choose your dates and book online in three steps.</p>
+      <ol>
+        <li>Browse the vehicles</li>
+        <li>Select your rental dates</li>
+        <li>Confirm your booking</li>
+      </ol>
+      <a class="btn" href="#vehicles">See vehicles</a>
+      <div class="road" aria-hidden="true"><span class="driver">🚗</span></div>
+    </section>
+
+    <!-- ===== Vehicle listing ===== -->
+    <section id="vehicles">
+      <h2>Available Vehicles</h2>
+      <label for="filter">Show:
+        <select id="filter">
+          <option value="all">All vehicles</option>
+          <option value="Car">Cars</option>
+          <option value="Bike">Bikes</option>
+          <option value="Scooter">Scooters</option>
+        </select>
+      </label>
+      <div id="vehicleList" class="grid"></div>
+    </section>
+
+    <!-- ===== Booking form ===== -->
+    <section id="booking">
+      <h2>Book a Vehicle</h2>
+      <form id="bookingForm">
+        <label>Full name
+          <input type="text" id="name" placeholder="Vedant Singh" required>
+        </label>
+        <label>Email
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </label>
+        <label>Phone number
+          <input type="tel" id="phone" placeholder="9876543210" maxlength="10" required>
+        </label>
+        <label>Vehicle
+          <select id="vehicleSelect" required></select>
+        </label>
+        <label>Pick-up date
+          <input type="date" id="startDate" required>
+        </label>
+        <label>Return date
+          <input type="date" id="endDate" required>
+        </label>
+        <p id="estimate" class="full"></p>
+        <button class="btn full" type="submit">Confirm booking</button>
+      </form>
+      <p id="message" role="alert"></p>
+    </section>
+
+    <!-- ===== Booking history (table) ===== -->
+    <section id="history">
+      <h2>My Bookings</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Booking history and rental status</caption>
+          <thead>
+            <tr><th>Vehicle</th><th>Customer</th><th>From</th><th>To</th><th>Total</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="bookingRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Admin dashboard ===== -->
+    <section id="admin">
+      <h2>Admin Dashboard</h2>
+      <div class="stats" id="stats"></div>
+
+      <h3>Add a new vehicle</h3>
+      <form id="addForm">
+        <label>Vehicle name
+          <input type="text" id="newName" placeholder="Honda City" required>
+        </label>
+        <label>Type
+          <select id="newType">
+            <option>Car</option>
+            <option>Bike</option>
+            <option>Scooter</option>
+          </select>
+        </label>
+        <label>Price per day (₹)
+          <input type="number" id="newPrice" min="100" max="10000" value="1000" required>
+        </label>
+        <button class="btn full" type="submit">Add vehicle</button>
+      </form>
+
+      <h3>Manage fleet</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Fleet and availability</caption>
+          <thead>
+            <tr><th>Vehicle</th><th>Type</th><th>Price / day</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="fleetRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Contact with map (iframe) ===== -->
+    <section id="contact">
+      <h2>Contact &amp; Pick-up Point</h2>
+      <p>Email us at <a href="mailto:help@driveeasy.example">help@driveeasy.example</a></p>
+      <iframe title="Pick-up location map" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=75.68%2C31.23%2C75.73%2C31.28&amp;layer=mapnik"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> DriveEasy - CSE 326 CA Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
