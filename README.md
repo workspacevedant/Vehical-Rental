@@ -5,6 +5,7 @@ A simple web-based vehicle rental system built for the **CSE 326 CA** project (B
 Users can browse cars, bikes and scooters, check availability, pick rental dates and book online. The admin can manage the fleet and see booking statistics.
 
 **Live demo:** https://driveeazy.netlify.app/
+**Video Demo:** https://youtu.be/OZB62jmqSxM
 
 ## Features
 
